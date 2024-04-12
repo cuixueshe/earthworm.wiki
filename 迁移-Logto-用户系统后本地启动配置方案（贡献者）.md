@@ -1,3 +1,4 @@
+
 ## 1. 清空掉 Docker 里面所有的数据 Volumes
 
 ![1712924416987.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712924416987.png)
@@ -48,10 +49,10 @@ pnpm dev:client
 
 ```bash
 # 后端
-cp apps/api/.env.example apps/api/.env
+cp apps/api/.env.example → apps/api/.env
 
 # 前端
-cp apps/client/.env.example apps/client/.env
+cp apps/client/.env.example → apps/client/.env
 ```
 
 ## 5. 注册 Logto 管理控制台用户

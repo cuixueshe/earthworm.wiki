@@ -1,4 +1,3 @@
-
 ## 1. 清空掉 Docker 里面所有的数据 Volumes
 
 ![1712924416987.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712924416987.png)
@@ -49,21 +48,27 @@ pnpm dev:client
 
 ```bash
 # 后端
-cp apps/api/.env.example → apps/api/.env
+cp apps/api/.env.example apps/api/.env
 
 # 前端
-cp apps/client/.env.example → apps/client/.env
+cp apps/client/.env.example apps/client/.env
 ```
 
-## 5. 注册 Logto 管理控制台用户
+## 5. 注册 Logto 控制台管理用户
 
 此时我们点击页面中的登录按钮会跳转到这个页面，显示了一些错误，代表着让我们去配置一下
 
 ![1712925535005.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712925535005.png)
 
-打开地址：http://localhost:3011/register
+访问地址：http://localhost:3011/
 
-### 注册页面
+### 首页
+
+**TODO**：等小伙伴补一张首页的图（中间区域有个紫色按钮，点击之后去注册页的），重新清除数据配置一遍有点麻烦…… 😮
+
+### 注册页
+
+必须从首页跳转过来，不要直接访问
 
 ![1712925724038.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712925724038.png)
 

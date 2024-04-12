@@ -78,6 +78,10 @@ cp apps/client/.env.example apps/client/.env
 
 ## 6. 创建 API 资源
 
+点击左侧 API 资源然后创建
+
+![1712933145000.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712933145000.png)
+
 从 `apps/api/.env` 中将 `BACKEND_ENDPOINT` 参数中的值填入下面的 **API Identifier** 即可
 
 ![1712929579464.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712929579464.png)

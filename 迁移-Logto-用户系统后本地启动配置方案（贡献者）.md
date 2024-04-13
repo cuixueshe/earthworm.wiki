@@ -1,28 +1,45 @@
-## 1. 清空掉 Docker 里面所有的数据 Volumes
+## 前言
+
+> 第 6 步的创建 API 资源更新了变量，需要添加一下 env 变量
+
+有部分小伙伴分不清下面两个 Logto 地址的作用，简单说明一下
+
+- http://localhost:3010/ - 给用户使用，只有在首页点击登录用才能访问，因为需要携带 token 信息校验，相当于我们之前的 **登录/注册** 页面
+- http://localhost:3011/ - 给管理员使用，只能注册一个账号，有对应的配置后台，可以管理上面用户信息还有对应的应用
+
+## 1. 删除 Docker Volumes
+
+打开 Docker Desktop → Volumes
+
+> 可以看到之前存储在本地的 Volumes 数据 **earthworm_data**
 
 ![1712924416987.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712924416987.png)
+
+执行命令
 
 ```bash
 pnpm docker:down
 ```
 
-> 执行结果
+执行结果
+
+> 可以看到 earthworm_data 被删除掉了
 
 ![](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/20240412202140.png)
 
-## 2. 启动 Docker-compose
+## 2. 启动 Docker Compose
 
-这一步可能需要等待一下 Logto/postgress 的镜像，可能有点慢，可以配置一下 docker 镜像源：[Docker Hub 镜像加速配置](https://too.st/9rP)
+需要等待安装 Logto/postgress 的镜像，可能会有点慢，参考配置一下镜像源会快很多：[Docker Hub 镜像加速配置](https://too.st/9rP)
 
 ```bash
 pnpm docker:start
 ```
 
-> 执行结果
+执行结果
 
 ![](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/20240412202845.png)
 
-## 3. 启动服务看看 👀
+## 3. 创建 MySQL 并上传数据
 
 ```bash
 # 创建数据库表结构
@@ -30,21 +47,15 @@ pnpm db:init
 
 # 上传数据
 pnpm db:upload
-
-# 启动后端服务
-pnpm dev:serve
-
-# 启动前端服务
-pnpm dev:client
 ```
 
-## 4. 根据示例文件配置 env 文件（新）
+## 4. 配置 env 文件（新）
 
-关于 `.env.example` 部分变量说明
+关于 `.env.example` 示例文件部分变量说明
 
 ![1712927166302.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712927166302.png)
 
-需要将这两个文件内容复制到对应目录下的 `.env` 文件中，提供命令如下
+需要将这两个文件内容复制到对应目录下的 `.env` 文件中，提供命令如下：
 
 ```bash
 # 后端
@@ -56,15 +67,13 @@ cp apps/client/.env.example apps/client/.env
 
 ## 5. 注册 Logto 控制台管理用户
 
-此时我们点击页面中的登录按钮会跳转到这个页面，显示了一些错误，代表着让我们去配置一下
-
-![1712925535005.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712925535005.png)
-
 访问地址：http://localhost:3011/
 
 ### 首页
 
-**TODO**：等小伙伴补一张首页的图（中间区域有个紫色按钮，点击之后去注册页的），重新清除数据配置一遍有点麻烦…… 😮
+点击 **Create account** 按钮去创建一个账号
+
+![1712982200571.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712982200571.png)
 
 ### 注册页
 
@@ -84,46 +93,60 @@ cp apps/client/.env.example apps/client/.env
 
 ## 6. 创建 API 资源
 
-点击左侧 API 资源然后创建
+### 创建 API
+
+点击左侧 **API 资源** 创建
 
 ![1712933145000.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712933145000.png)
 
-从 `apps/api/.env` 中将 `BACKEND_ENDPOINT` 参数中的值填入下面的 **API Identifier** 即可
+### 配置 Logto API Identifier
+
+- `BACKEND_ENDPOINT` → **API Identifier**
 
 ![1712929579464.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712929579464.png)
+
+### 配置 `apps/api/.env` 文件（2024-04-13 新增变量）
+
+前面已经配置好的小伙伴也需要配置一下这步哦~ 😊
+
+![1712987005566.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712987005566.png)
+
+- Logto Management API → `LOGTO_M2M_API`
+
+![1712987146956.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712987146956.png)
+
+至此 API 资源部分配置完成 🎉
 
 ## 7. 创建 Logto 前端应用
 
 ### 构建应用
 
-找 **Vue** 应用开始构建
+可以选择构建一个 **Vue** 应用
 
 ![1712926336778.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712926336778.png)
 
-这里不用管，直接点完成
+直接点 **完成**
 
 ![1712926387675.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712926387675.png)
 
-然后你点击 **全部应用** 中会看到多了一个应用
+### 配置 `apps/client/.env` 文件
+
+点击左侧 **全部应用** 会看到多了一个应用，复制 App ID
 
 ![1712927434604.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712927434604.png)
-
-### 将 Logto 页面对应参数设置到 `apps/client/.env` 文件中
 
 - `App ID` → `LOGTO_APP_ID`
 
 ![1712927512555.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712927512555.png)
 
-### 将 env 文件对应参数设置到 Logto
+### 配置 Logto URI
 
 - `LOGTO_SIGN_IN_REDIRECT_URI` → 重定向 URIs
 - `LOGTO_SIGN_OUT_REDIRECT_URI` → 退出登录后重定向 URIs
 
 ![1712928382489.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712928382489.png)
 
-**注意**：改完之后别忘记保存更改！
-
-至此，前端部分配置完成 🎉
+**注意**：别忘记要保存更改了哈！至此前端部分配置完成 🎉
 
 ## 8. 创建 Logto 后端应用
 
@@ -133,39 +156,51 @@ cp apps/client/.env.example apps/client/.env
 
 ![1712927621139.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712927621139.png)
 
-这一步和前端应用创建差不多，输入之后完成就行
+和前端应用创建差不多，输入内容后点击完成就好了
 
 ![1712927785070.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712927785070.png)
 
-来到应用详情页
+### 配置 `apps/api/.env` 文件
+
+点击刚刚创建好的应用，来到应用详情页，复制下面应用参数值
 
 ![1712927838413.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712927838413.png)
-
-### 将 Logto 参数设置到 `apps/api/.env` 中
 
 - 应用 ID → `LOGTO_CLIENT_ID`
 - 应用密钥 → `LOGTO_CLIENT_SECRET`
 
 ![1712928155542.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712928155542.png)
 
-## 9. 创建一个管理员角色
+至此后端应用部分配置完成 🎉
 
-> 注意别漏掉步骤
+## 9. 创建管理员
+
+创建管理员并设置权限
+
+> 注意：别遗漏步骤哦~
 
 ![1712928633391.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712928633391.png)
 
-给 **admin** 角色分配刚刚创建的 **后端应用** 权限
+给 **admin** 角色分配刚刚创建的 **后端应用**
 
 ![1712928711243.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712928711243.png)
 
 ## 10. 重新启动后端 + 前端服务
 
-点击登录后看到下方页面则视为配置成功~ 🎉
+```bash
+# 启动后端服务
+pnpm dev:serve
+
+# 启动前端服务
+pnpm dev:client
+```
+
+来到首页，点击导航栏右上角的 **登录** 按钮后看到下面的页面则视为配置成功 🎉
 
 ![1712929901698.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712929901698.png)
 
 可以测试一下对应的注册和登录
 
-关于所有的用户可以在 **管理控制台页面** 的这个地方查看
+后续注册的用户可以在 **管理控制台页面** 的 **用户管理** 查看
 
 ![1712931035305.png](https://cdn.jsdelivr.net/gh/fengstats/blogcdn@main/2024/1712931035305.png)

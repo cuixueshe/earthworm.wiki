@@ -28,7 +28,7 @@ pnpm docker:down
 
 ## 2. 启动 Docker Compose
 
-需要等待安装 Logto/postgress 的镜像，可能会有点慢，参考配置一下镜像源会快很多：[Docker Hub 镜像加速配置](https://too.st/9rP)
+需要等待安装 Logto/postgress 的镜像，可能会有点慢，参考配置一下镜像源会快很多：[Docker Hub 镜像加速配置](https://zhiurl.cn/NL3i9)
 
 ```bash
 pnpm docker:start
